@@ -1,0 +1,19 @@
+﻿{
+  "name": "blades-of-steel-remake",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-web.mjs",
+    "fetch:rosters": "node scripts/fetch-rosters.mjs",
+    "sync:android": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

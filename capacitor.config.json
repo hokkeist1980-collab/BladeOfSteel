@@ -1,0 +1,8 @@
+﻿{
+  "appId": "com.bladesofsteel.remake",
+  "appName": "Blades of Steel Remake",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
