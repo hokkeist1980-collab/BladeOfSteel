@@ -9,28 +9,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK_ROOT=$SDK_ROOT"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
       - name: Build web assets
         run: npm run build
+
       - name: Add Android platform
         run: npx cap add android || true
+
       - name: Sync Capacitor
         run: npx cap sync android
+
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: blades-of-steel-remake-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
